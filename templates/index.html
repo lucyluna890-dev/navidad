@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h1>Feliz Navidad 🎄</h1>
+    <p>
+        ogayo juañeño🖤
+    </p>
+
+    <!-- ÁRBOL DE NAVIDAD -->
+    <div class="tree-container">
+        <div class="tree">
+            <div class="star">⭐</div>
+
+            <div class="layer layer1"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer3"></div>
+
+            <div class="ornament o1" onclick="showMessage(0)"></div>
+            <div class="ornament o2" onclick="showMessage(1)"></div>
+            <div class="ornament o3" onclick="showMessage(2)"></div>
+            <div class="ornament o4" onclick="showMessage(3)"></div>
+        </div>
+
+        <p id="tree-messsage">🎄 Toca una esfera</p>
+    </div>
+</div>
+
+{% endblock %}

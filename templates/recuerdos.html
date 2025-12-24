@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Recuerdos 🎮</h1>
+
+    <!-- GALERÍA DE FOTOS -->
+    <div class="gallery">
+        <img src="{{ url_for('static', filename='images/foto1.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto2.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto3.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto4.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto5.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto6.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto7.jpg') }}">
+        <img src="{{ url_for('static', filename='images/foto8.jpg') }}">
+    </div>
+
+    <!-- VIDEOS -->
+    <h2 style="margin-top:60px;">Momentos que se quedan 🎥</h2>
+
+    <div class="video-gallery">
+        <video controls>
+            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
+        </video>
+
+        <video controls>
+            <source src="{{ url_for('static', filename='videos/video2.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+</div>
+{% endblock %}

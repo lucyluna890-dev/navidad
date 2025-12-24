@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    background: radial-gradient(circle, #1b1b2f, #000);
+    color: #f1f1f1;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FONDO VIVO */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.04), transparent 45%);
+    animation: backgroundMove 12s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes backgroundMove {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* NAV */
+nav {
+    background: rgba(0,0,0,0.75);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+nav a {
+    color: #ffeb3b;
+    text-decoration: none;
+    font-family: 'Creepster', cursive;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff6f91;
+    text-shadow: 0 0 10px #ff6f91;
+    transform: scale(1.1);
+}
+
+/* CONTENEDOR */
+.container {
+    padding: 60px 30px;
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TITULOS */
+h1 {
+    font-family: 'Creepster', cursive;
+    font-size: 60px;
+    color: #ffeb3b;
+    text-shadow: 0 0 15px #ffeb3b;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-top: 20px;
+    color: #ff6f91;
+}
+
+/* TEXTO */
+p {
+    max-width: 850px;
+    margin: 20px auto;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* LUNA */
+.moon {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, #fff, #ddd);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 25px #fff,
+        0 0 60px rgba(255,255,255,0.4);
+    animation: float 4s ease-in-out infinite,
+               glow 3s ease-in-out infinite alternate;
+    z-index: 10;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #fff; }
+    to { box-shadow: 0 0 60px #fff; }
+}
+
+/* GALERIA */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 18px;
+    filter: grayscale(60%);
+    transition: 0.4s;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+.gallery img:hover {
+    filter: grayscale(0);
+    transform: scale(1.08) rotate(-1deg);
+}
+
+.gallery img::after {
+    content: "🖤";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.gallery img:hover::after {
+    opacity: 1;
+}
+
+/* NIEVE */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 20px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+ /* VIDEOS */
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.video-gallery video {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 
+        0 0 20px rgba(0,0,0,0.8),
+        0 0 40px rgba(255,255,255,0.1);
+    transition: 0.4s;
+    filter: grayscale(40%);
+}
+
+.video-gallery video:hover {
+    transform: scale(1.05);
+    filter: grayscale(0);
+}
+
+/* ÁRBOL DE NAVIDAD */
+.tree-container {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree {
+    position: relative;
+    width: 220px;
+    height: 320px;
+}
+
+/* ESTRELLA */
+.star {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    animation: glowStar 2s infinite alternate;
+}
+
+@keyframes glowStar {
+    from { filter: drop-shadow(0 0 5px gold); }
+    to { filter: drop-shadow(0 0 15px gold); }
+}
+
+/* CAPAS DEL ÁRBOL */
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(#0b3d2e, #06291f);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.layer1 {
+    top: 40px;
+    width: 180px;
+    height: 90px;
+}
+
+.layer2 {
+    top: 90px;
+    width: 210px;
+    height: 110px;
+}
+
+.layer3 {
+    top: 150px;
+    width: 240px;
+    height: 130px;
+}
+
+/* ESFERAS */
+.ornament {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    animation: lights 3s infinite;
+}
+
+@keyframes lights {
+    0% { background: red; box-shadow: 0 0 10px red; }
+    33% { background: gold; box-shadow: 0 0 10px gold; }
+    66% { background: cyan; box-shadow: 0 0 10px cyan; }
+}
+
+/* POSICIONES */
+.o1 { top: 80px; left: 100px; }
+.o2 { top: 140px; left: 60px; }
+.o3 { top: 160px; left: 140px; }
+.o4 { top: 220px; left: 100px; }
+
+/* MENSAJE */
+#tree-message {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #ffeb3b;
+    font-style: italic;
+    min-height: 30px;
+    transition: 0.3s;
+}
+
+/* FUEGOS ARTIFICIALES */
+#fireworks {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+/* SANTA CLAUS */
+#santa {
+    position: fixed;
+    top: 20%;
+    left: -300px;
+    font-size: 60px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: santaRide 15s linear infinite;
+    z-index: 20;
+}
+
+#santa span {
+    font-size: 24px;
+    color: #ffeb3b;
+    font-family: 'Creepster', cursive;
+    text-shadow: 0 0 10px #ffeb3b;
+    opacity: 0;
+    animation: santaText 15s linear infinite;
+}
+
+/* ANIMACIONES */
+@keyframes santaRide {
+    0% { left: -300px; }
+    40% { left: 30%; }
+    60% { left: 30%; }
+    100% { left: 110%; }
+}
+
+@keyframes santaText {
+    0%, 35% { opacity: 0; }
+    45%, 60% { opacity: 1; }
+    70% { opacity: 0; }
+}
+
+/* REGALOS */
+.gifts-area {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 80px;
+    flex-wrap: wrap;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    transition: 0.4s;
+    filter: drop-shadow(0 0 20px crimson);
+    animation: floatGift 3s ease-in-out infinite;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+@keyframes floatGift {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* MENSAJE DEL REGALO */
+#gift-message {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 24px;
+    color: #ffeb3b;
+    text-shadow: 0 0 15px #000;
+    opacity: 0;
+    transition: 0.5s;
+    min-height: 40px;
+}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h1>🎄</h1>
+    <p>
+        Que esta noche esté llena de luces, deseos y momentos
+        que se queden para siempre.
+    </p>
+</div>
+
+<!-- CANVAS FUEGOS ARTIFICIALES -->
+<canvas id="fireworks"></canvas>
+
+<!-- SANTA -->
+<div id="santa">
+    🛷🎅
+    <span>Feliz Navidad</span>
+</div> 
+
+<div class="gifts-area">
+    <div class="gift" onclick="openGift(this, 0)">🎁</div>
+    <div class="gift" onclick="openGift(this, 1)">🎁</div>
+    <div class="gift" onclick="openGift(this, 2)">🎁</div>
+</div>
+
+<div id="gift-message"></div>
+
+
+{% endblock %}
